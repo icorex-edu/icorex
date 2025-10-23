@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iCOREx — International Centre for Research & Education Excellence</title>
+  <meta name="description" content="iCOREx is an education & research consultancy based in Bangladesh, helping students access top global universities with ethical, end-to-end guidance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Brand Palette */
+      --icx-primary:#1a73e8;   /* Azure Blue */
+      --icx-primary-600:#0f5fd1;
+      --icx-secondary:#00b894; /* Teal Green */
+      --icx-accent:#fbbc05;    /* Golden */
+      --icx-rose:#ef476f;      /* Accent Rose */
+      --icx-bg:#f7fafc;        /* Soft Gray */
+      --icx-surface:#ffffff;   /* White */
+      --icx-text:#1f2937;      /* Slate */
+      --icx-muted:#6b7280;     /* Muted Slate */
+      --icx-border:#e5e7eb;    
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--icx-text);background:linear-gradient(180deg,#ffffff 0%, #f8fbff 60%, #ffffff 100%);}
+    img{max-width:100%;height:auto;border-radius:12px}
+    a{color:var(--icx-primary);text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid var(--icx-border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--icx-primary),var(--icx-secondary));display:grid;place-items:center;color:#fff;font-weight:700}
+    .brand h1{font-family:Poppins,Inter,system-ui,sans-serif;font-size:18px;line-height:1.1;margin:0}
+    .brand small{display:block;color:var(--icx-muted);font-size:12px}
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+    nav a{font-weight:500}
+    .cta{display:inline-flex;align-items:center;gap:8px;background:var(--icx-primary);color:#fff;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow)}
+    .cta:hover{background:var(--icx-primary-600)}
+    .hero{padding:64px 0 32px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+    h2.section-title{font-family:Poppins,Inter,sans-serif;font-size:30px;margin:0 0 14px}
+    .subtitle{color:var(--icx-muted);font-size:16px}
+    .hero .badge{display:inline-flex;gap:8px;align-items:center;background:#e8f1fe;color:#0f4fd1;padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px;margin-bottom:14px}
+    .hero .actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--icx-border);padding:10px 14px;border-radius:12px;background:#fff}
+    .btn.primary{background:var(--icx-secondary);color:#fff;border-color:transparent}
+    .btn.ghost{background:transparent}
+
+    /* Sections */
+    section{padding:56px 0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--icx-surface);border:1px solid var(--icx-border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 8px;font-family:Poppins}
+    .pill{display:inline-block;background:#eef6ff;color:#0f4fd1;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+
+    /* Destinations */
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    blockquote{margin:0;padding:16px;border-left:4px solid var(--icx-accent);background:#fff;border-radius:12px}
+    blockquote p{margin:0 0 10px}
+    blockquote cite{color:var(--icx-muted);font-style:normal}
+
+    /* News */
+    .news{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .news article{background:#fff;border:1px solid var(--icx-border);border-radius:12px;padding:14px}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form .full{grid-column:1/-1}
+    label{font-size:13px;color:var(--icx-muted)}
+    input,select,textarea{width:100%;padding:12px;border:1px solid var(--icx-border);border-radius:12px;background:#fff}
+    textarea{min-height:120px}
+
+    footer{background:#0b1220;color:#cbd5e1;padding:36px 0;margin-top:48px}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+    footer a{color:#cbd5e1}
+    .copy{border-top:1px solid #20314d;margin-top:24px;padding-top:16px;color:#94a3b8}
+
+    /* Responsive */
+    @media (max-width: 950px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .testimonials,.news,.grid-2{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-label="iCOREx logo">iX</div>
+        <div>
+          <h1>iCOREx</h1>
+          <small>International Centre for Research & Education Excellence</small>
+        </div>
+      </div>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#success">Success</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a class="cta" href="#contact">Apply Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">🎓 Your trusted path to global study & research</div>
+        <h2 class="section-title">Empowering Dreams Through Global Education & Research Excellence</h2>
+        <p class="subtitle">Bangladesh-based consultancy guiding you from <strong>course selection</strong> to <strong>visa success</strong>, with scholarship support and research mentoring.</p>
+        <div class="actions">
+          <a class="btn primary" href="#services">Explore Services</a>
+          <a class="btn" href="#destinations">Study Destinations</a>
+          <a class="btn ghost" href="#contact">Book Consultation →</a>
+        </div>
+      </div>
+      <div>
+        <img alt="Students celebrating global admission success" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1600&auto=format&fit=crop" />
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About iCOREx</h2>
+      <p class="subtitle">We connect Bangladeshi students, scholars, and professionals with world-class universities and research opportunities.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="pill">Our Mission</span>
+          <h3>Empower global learning</h3>
+          <p>We provide ethical, transparent, end-to-end guidance so learners can thrive in international education and research environments.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Our Vision</span>
+          <h3>Excellence without borders</h3>
+          <p>We strive to be Bangladesh’s most trusted bridge to globally ranked institutions and impactful research pathways.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Why iCOREx</span>
+          <h3>Personal, proven, professional</h3>
+          <p>1:1 counselling, quality applications, scholarship focus, and post-arrival support to settle and succeed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" style="background:var(--icx-bg)">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Admission Counselling</h3>
+          <p>Program & university shortlisting matched to your profile and career goals, with timeline planning.</p>
+        </div>
+        <div class="card">
+          <h3>Application & Visa</h3>
+          <p>Document checklists, SOP review, application submission, CAS/COE support, and visa file preparation.</p>
+        </div>
+        <div class="card">
+          <h3>Scholarships & Funding</h3>
+          <p>Targeted scholarship search, eligibility guidance, and strong application narratives.</p>
+        </div>
+        <div class="card">
+          <h3>IELTS / PTE / TOEFL</h3>
+          <p>Prep classes, mock tests, and performance feedback to reach target band/scores.</p>
+        </div>
+        <div class="card">
+          <h3>Research & PhD Mentoring</h3>
+          <p>Proposal shaping, supervisor outreach, publication support, and ethics readiness.</p>
+        </div>
+        <div class="card">
+          <h3>Post-arrival Support</h3>
+          <p>Accommodation tips, student welfare resources, part-time work guidance, and alumni networks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations">
+    <div class="container">
+      <h2 class="section-title">Study Destinations</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Australia</h3>
+          <p>Top-ranked universities, strong post-study work rights, and vibrant multicultural cities.</p>
+          <ul>
+            <li>Intakes: Feb/Jul (some Nov)</li>
+            <li>Costs: Tuition A$25k–45k/yr; Living A$24k+/yr</li>
+            <li>Cities: Sydney, Melbourne, Canberra, Brisbane</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Canada</h3>
+          <p>Quality education with friendly immigration pathways and co-op study options.</p>
+          <ul>
+            <li>Intakes: Jan/May/Sep</li>
+            <li>Costs: Tuition CA$18k–35k/yr; Living CA$15k+/yr</li>
+            <li>Cities: Toronto, Vancouver, Montreal</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>United Kingdom</h3>
+          <p>One-year master’s, research-intensive universities, and industry-focused programs.</p>
+          <ul>
+            <li>Intakes: Sep/Jan</li>
+            <li>Costs: £15k–35k/yr; Living £12k+/yr</li>
+            <li>Cities: London, Manchester, Edinburgh</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>United States</h3>
+          <p>Wide program choice, assistantships, and strong innovation ecosystems.</p>
+          <ul>
+            <li>Intakes: Aug/Jan</li>
+            <li>Costs: Tuition US$20k–60k/yr; Living US$12k+/yr</li>
+            <li>Cities: Boston, NYC, Bay Area, Austin</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Europe</h3>
+          <p>Affordable public universities, English-taught programs, and rich cultural exposure.</p>
+          <ul>
+            <li>Intakes: Sep/Feb</li>
+            <li>Costs: €0–20k/yr; Living €10k+/yr</li>
+            <li>Popular: Germany, Netherlands, Sweden</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Japan & Korea</h3>
+          <p>Tech-forward education, generous scholarships, and high-quality campus life.</p>
+          <ul>
+            <li>Intakes: Apr/Sep</li>
+            <li>Scholarships: MEXT, KGSP, university funds</li>
+            <li>Cities: Tokyo, Osaka, Seoul, Busan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research" style="background:var(--icx-bg)">
+    <div class="container">
+      <h2 class="section-title">Research & Excellence</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Publication Mentorship</h3>
+          <p>Journal targeting, manuscript review, and response-to-reviewers coaching.</p>
+        </div>
+        <div class="card">
+          <h3>PhD Pathways</h3>
+          <p>Supervisor mapping, proposal feedback, and funding applications.</p>
+        </div>
+        <div class="card">
+          <h3>Short Courses & CPD</h3>
+          <p>Research methods, data analysis, and academic writing intensives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success -->
+  <section id="success">
+    <div class="container">
+      <h2 class="section-title">Success Stories</h2>
+      <div class="testimonials">
+        <blockquote>
+          <p>“With iCOREx guidance, I secured a 50% scholarship in Canada!”</p>
+          <cite>— Rahman A.</cite>
+        </blockquote>
+        <blockquote>
+          <p>“Their PTE prep and SOP review made my Australia visa straightforward.”</p>
+          <cite>— Nadia H.</cite>
+        </blockquote>
+        <blockquote>
+          <p>“From proposal to admission, the research mentoring was top-notch.”</p>
+          <cite>— Saif U.</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" style="background:var(--icx-bg)">
+    <div class="container">
+      <h2 class="section-title">News & Events</h2>
+      <div class="news">
+        <article>
+          <h3>Australia Admission Week — Dhaka</h3>
+          <p>Meet universities, check eligibility, and fast-track your application.</p>
+          <small>📅 Nov 15–20 • 📍 Banani</small>
+        </article>
+        <article>
+          <h3>IELTS / PTE Masterclass (Webinar)</h3>
+          <p>Score-boosting strategies and live Q&A with trainers.</p>
+          <small>📅 Every Saturday • ⏰ 7 PM</small>
+        </article>
+        <article>
+          <h3>Research Proposal Clinic</h3>
+          <p>Hands-on feedback for PhD and MPhil applicants.</p>
+          <small>📅 Monthly • 📍 iCOREx Lab</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="subtitle">Have questions? Share your study goals and we’ll get back within 24 hours.</p>
+      <form action="#" method="post">
+        <div>
+          <label for="name">Full Name</label>
+          <input id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label for="phone">Phone / WhatsApp</label>
+          <input id="phone" name="phone" placeholder="+8801XXXXXXXXX" />
+        </div>
+        <div>
+          <label for="destination">Preferred Destination</label>
+          <select id="destination" name="destination">
+            <option>Australia</option>
+            <option>Canada</option>
+            <option>UK</option>
+            <option>USA</option>
+            <option>Europe</option>
+            <option>Japan & Korea</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your background and goals..."></textarea>
+        </div>
+        <div class="full">
+          <button class="cta" type="submit">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <div class="logo" aria-label="iCOREx logo">iX</div>
+            <div>
+              <h1 style="font-size:18px;margin:0;color:#fff">iCOREx</h1>
+              <small>International Centre for Research & Education Excellence</small>
+            </div>
+          </div>
+          <p style="margin-top:10px">House #XX, Road #YY, Banani, Dhaka, Bangladesh<br>📞 +8801XXXXXXXXX • ✉️ info@icorex.org</p>
+        </div>
+        <div>
+          <h4 style="margin-top:0;color:#fff">Explore</h4>
+          <ul style="list-style:none;padding:0;margin:0;line-height:2">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0;color:#fff">Resources</h4>
+          <ul style="list-style:none;padding:0;margin:0;line-height:2">
+            <li><a href="#research">Research</a></li>
+            <li><a href="#news">News & Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-top:0;color:#fff">Social</h4>
+          <p>
+            <a href="#">Facebook</a> • <a href="#">LinkedIn</a><br>
+            <a href="#">Instagram</a> • <a href="#">YouTube</a>
+          </p>
+        </div>
+      </div>
+      <div class="copy">© <span id="year"></span> iCOREx. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
